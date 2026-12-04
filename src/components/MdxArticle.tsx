@@ -15,7 +15,7 @@ type MdxArticleProps = {
 export default function MdxArticle({ children, className = "" }: MdxArticleProps) {
   return (
     <article
-      className={`prose prose-neutral dark:prose-invert max-w-none text-left ${className}`}
+      className={`prose prose-neutral prose-invert max-w-none text-left prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-code:before:content-none prose-code:after:content-none prose-code:font-normal [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-surface [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 prose-pre:border prose-pre:border-border prose-pre:bg-surface ${className}`}
     >
       {children}
     </article>

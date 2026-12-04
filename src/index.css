@@ -1,2 +1,78 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+
+/* ------------------------------------------------------------------
+ * Design Tokens (Dark)
+ * 포인트 컬러: Emerald
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  /* Surface */
+  --bg: #09090b; /* zinc-950 */
+  --surface: #18181b; /* zinc-900 */
+  --surface-hover: #1f1f23;
+  --border: #27272a; /* zinc-800 */
+  --border-strong: #3f3f46; /* zinc-700 */
+
+  /* Text */
+  --fg: #fafafa; /* zinc-50 */
+  --fg-muted: #a1a1aa; /* zinc-400 */
+  --fg-subtle: #71717a; /* zinc-500 */
+
+  /* Accent */
+  --accent: #34d399; /* emerald-400 */
+  --accent-hover: #6ee7b7; /* emerald-300 */
+  --accent-fg: #022c22; /* emerald-950: accent 배경 위 텍스트 */
+  --accent-soft: rgb(52 211 153 / 0.1);
+
+  /* Typography */
+  --font-family-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  --font-family-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --header-height: 4rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  --spacing-header: var(--header-height);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+}
