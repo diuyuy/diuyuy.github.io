@@ -1,28 +1,23 @@
 export type SkillGroup = {
   category: string;
-  primary: string[];
-  familiar: string[];
+  skills: string[];
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Frontend",
-    primary: ["React", "TypeScript", "TailwindCSS", "Zustand"],
-    familiar: ["Next.js", "Vue"],
+    skills: ["React", "TypeScript", "TailwindCSS", "Zustand", "Next.js", "Vue"],
   },
   {
     category: "Backend",
-    primary: ["Node.js", "NestJS", "Spring Boot"],
-    familiar: ["Express", "Python"],
+    skills: ["Node.js", "NestJS", "Spring Boot", "Express", "Python"],
   },
   {
     category: "Database",
-    primary: ["PostgreSQL", "MySQL"],
-    familiar: ["Redis", "MongoDB"],
+    skills: ["PostgreSQL", "MySQL", "Redis", "MongoDB"],
   },
   {
     category: "DevOps",
-    primary: ["Docker", "GitHub Actions"],
-    familiar: ["AWS", "Nginx"],
+    skills: ["Docker", "GitHub Actions", "AWS", "Nginx"],
   },
 ];
