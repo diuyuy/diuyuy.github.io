@@ -5,4 +5,5 @@ import MdxHeading from "./MdxHeading";
 export const mdxComponents: MDXComponents = {
   h2: (props) => <MdxHeading as="h2" {...props} />,
   h3: (props) => <MdxHeading as="h3" {...props} />,
+  img: (props) => <img {...props} />,
 };
