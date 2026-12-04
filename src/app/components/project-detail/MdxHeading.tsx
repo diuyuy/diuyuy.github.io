@@ -15,11 +15,13 @@ export default function MdxHeading({
   className = "",
   ...props
 }: HeadingProps) {
-  const headingId = id ?? slugify(getNodeText(children));
+  const text = getNodeText(children);
+  const headingId = id ?? slugify(text);
 
   return (
     <Tag
       id={headingId}
+      data-toc-text={text}
       className={`group scroll-mt-[calc(var(--header-height)+1.5rem)] ${className}`}
       {...props}
     >

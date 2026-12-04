@@ -12,7 +12,7 @@ const LINK_LABELS = {
 } as const;
 
 export default function ProjectMeta({ project }: ProjectMetaProps) {
-  const { period, role, stack, links = {} } = project;
+  const { period, role, stack, stackGroups, links = {} } = project;
   const linkEntries = Object.entries(links).filter(
     (entry): entry is [keyof typeof LINK_LABELS, string] => Boolean(entry[1]),
   );
@@ -24,12 +24,23 @@ export default function ProjectMeta({ project }: ProjectMetaProps) {
       </MetaItem>
       <MetaItem label="Role">{role ?? "—"}</MetaItem>
       <MetaItem label="Stack" wide>
-        <ul className="flex flex-wrap gap-1.5">
-          {stack.map((tech) => (
-            <li key={tech}>
-              <Tag label={tech} variant="accent" />
-            </li>
-          ))}
+        <ul className="list-disc space-y-2 pl-5 marker:text-accent">
+          {stackGroups
+            ? stackGroups.map(({ category, items }) => (
+                <li key={category}>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 font-semibold">{category}:</span>
+                    <ul className="contents">
+                      {items.map((tech) => (
+                        <li key={tech}>
+                          <Tag label={tech} variant="accent" />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))
+            : stack.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>
       </MetaItem>
       {linkEntries.length > 0 && (

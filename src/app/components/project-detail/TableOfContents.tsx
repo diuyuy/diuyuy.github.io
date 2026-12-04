@@ -15,7 +15,7 @@ export default function TableOfContents({
     <nav aria-label="목차">
       <p className="font-mono text-xs text-fg-subtle">On this page</p>
       <ul className="mt-4 space-y-1 border-l border-border">
-        {items.map(({ id, text, level }) => {
+        {items.map(({ id, text }) => {
           const isActive = id === activeId;
           return (
             <li key={id}>
@@ -26,9 +26,7 @@ export default function TableOfContents({
                     .getElementById(id)
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className={`-ml-px block border-l py-1 text-left text-sm transition-colors ${
-                  level === 3 ? "pl-7" : "pl-4"
-                } ${
+                className={`-ml-px block border-l py-1 pl-4 text-left text-sm transition-colors ${
                   isActive
                     ? "border-accent text-accent"
                     : "border-transparent text-fg-muted hover:text-fg"
