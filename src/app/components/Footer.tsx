@@ -1,5 +1,5 @@
-import { PROFILE } from "../data/profile";
 import Container from "../../components/Container";
+import { PROFILE } from "../data/profile";
 
 export default function Footer() {
   return (
@@ -8,7 +8,6 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
-        <p>Built with React & TailwindCSS</p>
       </Container>
     </footer>
   );

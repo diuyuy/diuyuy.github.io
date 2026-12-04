@@ -162,7 +162,7 @@ export default function HeroCodeCard() {
 
   return (
     <div aria-hidden className="relative motion-safe:animate-fade-up">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-accent-soft blur-3xl" />
+      <div className="absolute -inset-6 -z-10 rounded-4xl bg-accent-soft blur-3xl" />
 
       <div className="overflow-hidden rounded-xl border border-border bg-surface/80 shadow-2xl shadow-black/40 backdrop-blur">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
