@@ -6,6 +6,7 @@
 - TailwindCSS
 - Zustand
 - @mdx-js
+- GitHub Pages
 
 ## Package Manager
 
