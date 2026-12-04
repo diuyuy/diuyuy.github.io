@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import { PROFILE } from "../data/profile";
 import { SECTIONS, scrollToSection, type SectionId } from "../data/sections";
-import Container from "./Container";
+import Container from "../../components/Container";
 
 export default function Header() {
   const { pathname } = useLocation();

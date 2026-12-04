@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { SectionId } from "../data/sections";
-import Container from "./Container";
+import Container from "../../components/Container";
 
 type SectionProps = {
   id: SectionId;

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Project } from "../../data/projects";
-import Tag from "../Tag";
+import Tag from "../../../components/Tag";
 
 type ProjectMetaProps = {
   project: Project;

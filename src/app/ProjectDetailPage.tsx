@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { useParams } from "react-router";
-import Container from "./components/Container";
+import Container from "../components/Container";
 import ProjectBody from "./components/project-detail/ProjectBody";
 import ProjectHeader from "./components/project-detail/ProjectHeader";
 import ProjectMeta from "./components/project-detail/ProjectMeta";

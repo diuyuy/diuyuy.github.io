@@ -1,6 +1,6 @@
 import { SKILL_GROUPS } from "../data/skills";
 import Section from "./Section";
-import Tag from "./Tag";
+import Tag from "../../components/Tag";
 
 export default function SkillsSection() {
   return (

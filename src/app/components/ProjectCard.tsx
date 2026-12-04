@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Project } from "../data/projects";
-import Tag from "./Tag";
+import Tag from "../../components/Tag";
 
 type ProjectCardProps = {
   project: Project;
