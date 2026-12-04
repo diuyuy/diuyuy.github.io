@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <img
             src={thumbnail}
             alt={title}
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-linear-to-br from-accent-soft to-transparent font-mono text-4xl font-bold text-fg-subtle transition-transform duration-500 group-hover:scale-105">

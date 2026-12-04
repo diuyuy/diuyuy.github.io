@@ -24,18 +24,19 @@ export default function ProjectDetailPage() {
       <Container className="py-16 sm:py-20">
         <div className="max-w-3xl">
           <ProjectHeader project={project} />
-          <div className="mt-10">
-            <ProjectMeta project={project} />
-          </div>
         </div>
 
         {project.thumbnail && (
           <img
             src={project.thumbnail}
             alt={project.title}
-            className="mt-12 aspect-video w-full rounded-xl border border-border object-cover"
+            className="mt-10 aspect-video w-full rounded-xl border border-border object-cover object-top"
           />
         )}
+
+        <div className="mt-10 max-w-3xl">
+          <ProjectMeta project={project} />
+        </div>
 
         <div className="mt-16">
           {Content ? (
