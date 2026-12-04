@@ -30,7 +30,7 @@ export default function ProjectDetailPage() {
           <img
             src={project.thumbnail}
             alt={project.title}
-            className="mt-10 aspect-video w-full rounded-xl border border-border object-cover object-top"
+            className="mt-10 aspect-video w-full max-w-3xl rounded-xl border border-border object-cover object-top"
           />
         )}
 
