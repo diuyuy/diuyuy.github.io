@@ -6,16 +6,32 @@ type ProjectMetaProps = {
   project: Project;
 };
 
-const LINK_LABELS = {
-  github: "GitHub",
-  demo: "Demo",
-} as const;
+type LinkEntry = {
+  label: string;
+  href: string;
+};
+
+function getLinkEntries(links: NonNullable<Project["links"]>): LinkEntry[] {
+  const entries: LinkEntry[] = [];
+  const { github, demo } = links;
+
+  if (typeof github === "string") {
+    if (github) entries.push({ label: "GitHub", href: github });
+  } else if (github) {
+    if (github.frontend)
+      entries.push({ label: "GitHub (Frontend)", href: github.frontend });
+    if (github.backend)
+      entries.push({ label: "GitHub (Backend)", href: github.backend });
+  }
+
+  if (demo) entries.push({ label: "Demo", href: demo });
+
+  return entries;
+}
 
 export default function ProjectMeta({ project }: ProjectMetaProps) {
   const { period, role, stack, stackGroups, links = {} } = project;
-  const linkEntries = Object.entries(links).filter(
-    (entry): entry is [keyof typeof LINK_LABELS, string] => Boolean(entry[1]),
-  );
+  const linkEntries = getLinkEntries(links);
 
   return (
     <dl className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
@@ -46,15 +62,15 @@ export default function ProjectMeta({ project }: ProjectMetaProps) {
       {linkEntries.length > 0 && (
         <MetaItem label="Links" wide>
           <ul className="flex flex-wrap gap-4">
-            {linkEntries.map(([key, href]) => (
-              <li key={key}>
+            {linkEntries.map(({ label, href }) => (
+              <li key={label}>
                 <a
                   href={href}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-fg transition-colors hover:text-accent"
                 >
-                  {LINK_LABELS[key]}
+                  {label}
                   <span aria-hidden>↗</span>
                 </a>
               </li>

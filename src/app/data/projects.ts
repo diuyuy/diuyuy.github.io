@@ -1,16 +1,30 @@
 import learningmateThumbnail from "../../assets/images/learningmate/thumbnail.png";
 import studyDeskThumbnail from "../../assets/images/study-desk/thumbnail.png";
 
+export type StackGroup = {
+  category: string;
+  items: string[];
+};
+
+export type GithubLinks =
+  | string
+  | {
+      frontend?: string;
+      backend?: string;
+    };
+
 export type Project = {
   slug: string;
   title: string;
   summary: string;
   stack: string[];
+  stackGroups?: StackGroup[];
   period: string;
   role?: string;
   thumbnail?: string;
   links?: {
-    github?: string;
+    /** 단일 저장소면 문자열, frontend/backend 저장소가 분리되어 있으면 객체로 지정 */
+    github?: GithubLinks;
     demo?: string;
   };
 };
@@ -18,10 +32,24 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "project-one",
-    title: "Project One",
+    title: "Study Desk",
     summary:
       "프로젝트를 한두 줄로 간단하게 소개하는 문장입니다. 어떤 문제를 해결했는지 적어주세요.",
-    stack: ["React", "TypeScript", "Spring Boot", "PostgreSQL"],
+    stack: ["Next.js", "TailwinsCSS", "Hono", "PostgreSQL"],
+    stackGroups: [
+      {
+        category: "Frontend",
+        items: ["Next.js", "TailwinsCSS", "Tanstack Query", "zustand"],
+      },
+      {
+        category: "Backend",
+        items: ["Hono", "Drizzle ORM", "Better Auth"],
+      },
+      {
+        category: "Database",
+        items: ["PostgreSQL"],
+      },
+    ],
     thumbnail: studyDeskThumbnail,
     period: "2025.03 – 2025.06",
     role: "풀스택 (기여도 70%)",
@@ -35,10 +63,47 @@ export const PROJECTS: Project[] = [
     title: "Learningmate",
     summary:
       "경제 용어 학습을 돕는 AI 기반 학습 플랫폼입니다. 매일 새로운 경제 용어와 관련 학습 콘텐츠(동영상, AI 생성 아티클, 퀴즈)를 제공하여 경제 지식을 체계적으로 쌓을 수 있도록 돕습니다.",
-    stack: ["TypeScript", "React", "NestJS", "MySQL", "Redis", ""],
+    stack: ["React", "NestJS", "MySQL", "Redis", "AWS"],
+    stackGroups: [
+      {
+        category: "Frontend",
+        items: [
+          "React",
+          "Tailwindcss",
+          "shadcn/ui",
+          "Tanstack Query",
+          "React Router",
+          "Zod",
+        ],
+      },
+      {
+        category: "Backend",
+        items: [
+          "NestJS",
+          "TypeScript",
+          "Prisma",
+          "Passport.js",
+          "Zod",
+          "Swagger",
+          "BullMQ",
+        ],
+      },
+      { category: "Database", items: ["MySQL", "Redis"] },
+      { category: "External APIs", items: ["Brave Search API", "LLM API"] },
+      {
+        category: "Infrastructure",
+        items: ["Nginx", "Docker", "AWS EC2", "AWS ECR", "AWS S3"],
+      },
+    ],
     thumbnail: learningmateThumbnail,
     period: "2025.08 – 2025.11",
-    role: "프론트엔드 및 백엔드 개발",
+    role: "백엔드 전체 개발 및 프론트엔드 인증 기능 구현",
+    links: {
+      github: {
+        frontend: "https://github.com/diuyuy/learningmate_fe",
+        backend: "https://github.com/diuyuy/learningmate_be_nest",
+      },
+    },
   },
   {
     slug: "project-three",
