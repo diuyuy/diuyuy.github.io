@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+      // GitHub Pages는 존재하지 않는 경로 요청 시 이 파일을 반환함.
+      // HashRouter가 처리할 수 있도록 `/path?query#hash` → `/#/path?query` 형태로 리다이렉트
+      (function () {
+        var l = window.location;
+        l.replace(l.origin + "/#" + l.pathname + l.search);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
