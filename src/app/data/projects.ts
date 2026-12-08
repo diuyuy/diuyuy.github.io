@@ -31,19 +31,26 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "project-one",
+    slug: "study-desk",
     title: "Study Desk",
     summary:
-      "프로젝트를 한두 줄로 간단하게 소개하는 문장입니다. 어떤 문제를 해결했는지 적어주세요.",
+      "Study Desk는 학습에 필요한 세 가지 도구(단어장, 노트, 칸반 보드)와 복습 기능을 하나로 합친 개인용 학습 앱입니다.",
     stack: ["Next.js", "TailwinsCSS", "Hono", "PostgreSQL"],
     stackGroups: [
       {
         category: "Frontend",
-        items: ["Next.js", "TailwinsCSS", "Tanstack Query", "zustand"],
+        items: [
+          "Next.js",
+          "TailwinsCSS",
+          "Tanstack Query",
+          "Zustand",
+          "Tiptap",
+          "dnd-kit",
+        ],
       },
       {
         category: "Backend",
-        items: ["Hono", "Drizzle ORM", "Better Auth"],
+        items: ["Hono", "Drizzle ORM", "Better Auth", "Zod", "Vitest"],
       },
       {
         category: "Database",
@@ -51,11 +58,10 @@ export const PROJECTS: Project[] = [
       },
     ],
     thumbnail: studyDeskThumbnail,
-    period: "2025.03 – 2025.06",
-    role: "풀스택 (기여도 70%)",
+    period: "2026.11.26 – 2026.12",
+    role: "1인 개발",
     links: {
       github: "https://github.com/",
-      demo: "https://example.com/",
     },
   },
   {
