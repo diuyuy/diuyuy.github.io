@@ -5,6 +5,7 @@ import ProjectBody from "./components/project-detail/ProjectBody";
 import ProjectHeader from "./components/project-detail/ProjectHeader";
 import ProjectMeta from "./components/project-detail/ProjectMeta";
 import ProjectPager from "./components/project-detail/ProjectPager";
+import ZoomableImage from "../components/ZoomableImage";
 import { getProjectContent } from "./data/projectContents";
 import { getProjectBySlug } from "./data/projects";
 import NotFoundPage from "./NotFoundPage";
@@ -27,7 +28,7 @@ export default function ProjectDetailPage() {
         </div>
 
         {project.thumbnail && (
-          <img
+          <ZoomableImage
             src={project.thumbnail}
             alt={project.title}
             className="mt-10 aspect-video w-full max-w-3xl rounded-xl border border-border object-cover object-top"
