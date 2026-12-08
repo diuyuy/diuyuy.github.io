@@ -1,5 +1,5 @@
-import learningmateThumbnail from "../../assets/images/learningmate/thumbnail.png";
-import studyDeskThumbnail from "../../assets/images/study-desk/thumbnail.png";
+import learningmateThumbnail from "../../assets/images/learningmate/thumbnail.webp";
+import studyDeskThumbnail from "../../assets/images/study-desk/thumbnail.webp";
 
 export type StackGroup = {
   category: string;

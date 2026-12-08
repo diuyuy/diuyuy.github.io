@@ -1,8 +1,9 @@
-import notePage from "../../assets/images/study-desk/note-page.png";
-import wordPage from "../../assets/images/study-desk/word-page.png";
-import todoPage from "../../assets/images/study-desk/todo-page.png";
-import review1 from "../../assets/images/study-desk/word-review.png";
-import review2 from "../../assets/images/study-desk/word-review2.png";
+import notePage from "../../assets/images/study-desk/note-page.webp";
+import wordPage from "../../assets/images/study-desk/word-page.webp";
+import todoPage from "../../assets/images/study-desk/todo-page.webp";
+import review1 from "../../assets/images/study-desk/word-review.webp";
+import review2 from "../../assets/images/study-desk/word-review2.webp";
+import architecture from "../../assets/images/study-desk/architecture.webp";
 
 ## 개요
 
@@ -14,20 +15,20 @@ Study Desk는 노트, 단어장, 할 일 관리를 하나의 앱에 모으고, �
 
 ### 노트 화면
 
-<img src={notePage} alt="노트 화면" />
+<Image src={notePage} alt="노트 화면" />
 
 ### 단어장 화면
 
-<img src={wordPage} alt="단어장 화면" />
+<Image src={wordPage} alt="단어장 화면" />
 
 ### 복습 화면
 
-<img src={review1} alt="복습 화면1" />
-<img src={review2} alt="복습 화면2" />
+<Image src={review1} alt="복습 화면1" />
+<Image src={review2} alt="복습 화면2" />
 
 ### 할 일 화면
 
-<img src={todoPage} alt="할 일 화면" />
+<Image src={todoPage} alt="할 일 화면" />
 
 ## 주요 기능
 
@@ -73,27 +74,7 @@ Study Desk는 노트, 단어장, 할 일 관리를 하나의 앱에 모으고, �
 
 ## 아키텍처
 
-시스템 구조와 기술 선택 이유를 적어주세요.
-
-```
-┌─────────────────────────── Next.js ────────────────────────────┐
-│                                                                │
-│  App Router (React)                  /api/[...route]           │
-│  ┌──────────────────────┐           ┌──────────────────────┐   │
-│  │ Page / Component     │           │ Hono App             │   │
-│  │   ↓                  │   fetch   │  Middleware          │   │
-│  │ TanStack Query Hook  │ ────────▶ │  (DB · Auth          │   │
-│  │   ↓                  │           │   · Session)         │   │
-│  │ API Client           │           │   ↓                  │   │
-│  └──────────────────────┘           │  Route → Guard       │   │
-│             ▲                       │   → Service          │   │
-│             │  shared/schemas (Zod) │   → Repository       │   │
-│             └───────────────────────┤                      │   │
-│                                     └──────────┬───────────┘   │
-└────────────────────────────────────────────────┼───────────────┘
-                                                 ▼
-                                    PostgreSQL (Drizzle ORM)
-```
+<Image src={architecture} alt="아키텍처" />
 
 - Hono를 Next.js Route Handler에 올려서 프론트엔드와 백엔드를 하나의 앱으로 배포합니다.
 - 서버는 `Route → Guard → Service → Repository` 계층으로 나눠 책임을 분리했습니다.
