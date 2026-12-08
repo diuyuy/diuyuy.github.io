@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import MdxHeading from "./MdxHeading";
-import ZoomableImage from "./ZoomableImage";
+import ZoomableImage from "../../../components/ZoomableImage";
 
 /** 프로젝트 상세 MDX에 주입할 커스텀 컴포넌트 */
 export const mdxComponents: MDXComponents = {
