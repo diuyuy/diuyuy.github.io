@@ -11,13 +11,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Next.js",
       "TypeScript",
       "TailwindCSS",
+      "Shadcn/ui",
       "Tanstack Query",
       "Zustand",
     ],
   },
   {
     category: "Backend",
-    skills: ["Node.js", "Hono", "NestJS", "Drizzle ORM"],
+    skills: [
+      "Node.js",
+      "Hono",
+      "NestJS",
+      "Drizzle ORM",
+      "Zod",
+      "Socket.io",
+      "Better Auth",
+    ],
   },
   {
     category: "Database",
