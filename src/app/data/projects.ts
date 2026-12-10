@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
           "React",
           "TailwindCSS",
           "Socket.io-client",
-          "Phaser 4",
+          "Phaser4",
           "Tanstack Query",
           "React Router",
           "Zustand",
