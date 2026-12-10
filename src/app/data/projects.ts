@@ -1,5 +1,6 @@
 import learningmateThumbnail from "../../assets/images/learningmate/thumbnail.webp";
 import studyDeskThumbnail from "../../assets/images/study-desk/thumbnail.webp";
+import werewolvesThumbnail from "../../assets/images/werewolves-game/thumbnail.png";
 
 export type StackGroup = {
   category: string;
@@ -35,7 +36,7 @@ export const PROJECTS: Project[] = [
     title: "Study Desk",
     summary:
       "Study Desk는 학습에 필요한 세 가지 도구(단어장, 노트, 칸반 보드)와 복습 기능을 하나로 합친 개인용 학습 앱입니다.",
-    stack: ["Next.js", "TailwinsCSS", "Hono", "PostgreSQL"],
+    stack: ["Next.js", "TailwinsCSS", "dnd-kit", "Hono", "PostgreSQL"],
     stackGroups: [
       {
         category: "Frontend",
@@ -112,12 +113,30 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: "project-three",
-    title: "Project Three",
-    summary:
-      "프로젝트를 한두 줄로 간단하게 소개하는 문장입니다. 맡은 역할을 적어주세요.",
-    stack: ["React", "Zustand", "Node.js", "AWS"],
-    thumbnail: learningmateThumbnail,
+    slug: "wereworlves-game",
+    title: "Werewolves Game",
+    summary: "여러 사람이 모여 플레이하는 실시간 멀티플레이 마피아 게임입니다.",
+    stack: ["Node.js", "React", "Hono", "Socket.io", "Phaser"],
+    stackGroups: [
+      {
+        category: "Frontend",
+        items: [
+          "React",
+          "TailwindCSS",
+          "Socket.io-client",
+          "Phaser 4",
+          "Tanstack Query",
+          "React Router",
+          "Zustand",
+          "Zod",
+        ],
+      },
+      {
+        category: "Backend",
+        items: ["Node.js", "Hono", "Socket.io", "Zod", "Vitest"],
+      },
+    ],
+    thumbnail: werewolvesThumbnail,
     period: "2025.08 – 2025.11",
   },
   // {
