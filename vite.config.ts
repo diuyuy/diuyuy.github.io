@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import type { ShikiTransformer } from "shiki";
 import { defineConfig } from "vite";
+import remarkGfm from "remark-gfm";
 
 /** Shiki가 <pre>에 넣는 테마 배경색을 제거해 bg-surface가 적용되도록 함 */
 const removePreBackground: ShikiTransformer = {
@@ -26,6 +27,8 @@ export default defineConfig({
     {
       enforce: "pre",
       ...mdx({
+        // 표, 취소선, 체크리스트 등 GFM 문법 지원
+        remarkPlugins: [remarkGfm],
         rehypePlugins: [[rehypeShiki, { theme: "github-dark", transformers: [removePreBackground] }]],
       }),
     },
