@@ -12,7 +12,7 @@ export default function HeroSection() {
             {"// "}
             {PROFILE.role}
           </p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
+          <h1 className="mt-4 text-4xl leading-tight font-bold tracking-tight sm:text-6xl">
             안녕하세요,
             <br />
             {PROFILE.name}입니다.

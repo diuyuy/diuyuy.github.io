@@ -11,7 +11,7 @@ export default function ContactSection() {
     <Section
       id="contact"
       title="Contact"
-      description="함께 일하고 싶으시거나 궁금한 점이 있다면 편하게 연락주세요."
+      description="궁금한 점이 있다면 편하게 연락주세요."
     >
       <ul className="grid gap-4 sm:grid-cols-2">
         {CONTACTS.map(({ label, value, href }) => (
