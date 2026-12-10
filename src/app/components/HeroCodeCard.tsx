@@ -102,7 +102,9 @@ function useTypewriter(total: number) {
         : LINE_BREAKS.has(count)
           ? LINE_BREAK_DELAY_MS
           : CHAR_DELAY_MS;
+
     const timer = window.setTimeout(() => setCount((c) => c + 1), delay);
+
     return () => window.clearTimeout(timer);
   }, [count, total]);
 
@@ -127,6 +129,7 @@ function renderLine(line: Line, visible: number, caret: ReactNode) {
 
   line.forEach((token, i) => {
     const shown = Math.min(Math.max(visible - offset, 0), token.text.length);
+
     if (shown > 0) {
       nodes.push(
         <span key={`v${i}`} className={TOKEN_CLASS[token.kind]}>
@@ -134,6 +137,7 @@ function renderLine(line: Line, visible: number, caret: ReactNode) {
         </span>,
       );
     }
+
     if (shown < token.text.length) {
       if (!caretPlaced) {
         nodes.push(<span key="caret">{caret}</span>);
@@ -145,6 +149,7 @@ function renderLine(line: Line, visible: number, caret: ReactNode) {
         </span>,
       );
     }
+
     offset += token.text.length;
   });
 

@@ -1,8 +1,8 @@
 export const PROFILE = {
-  name: "홍길동",
+  name: "윤성현",
   role: "Full-Stack Developer",
   intro:
-    "사용자 경험부터 서버 아키텍처까지, 제품 전체를 책임지고 만드는 개발자입니다.",
-  github: "https://github.com/",
-  email: "hello@example.com",
+    "단순한 기능 구현을 넘어 유지보수성과 확장성을 고려한 코드 작성을 지향하는 개발자입니다.",
+  github: "https://github.com/diuyuy",
+  email: "yshyun0105@gmail.com",
 };
